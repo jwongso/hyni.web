@@ -30,7 +30,7 @@ constexpr const char MISTRAL_URL[]   = "https://api.mistral.ai/v1/chat/completio
 constexpr const char DEFAULT_LOCAL_URL[] = "http://localhost:8080/v1/chat/completions";
 
 constexpr const char DEFAULT_OPENAI_MODEL[]    = "gpt-4o";
-constexpr const char DEFAULT_ANTHROPIC_MODEL[] = "claude-sonnet-4-5-20250929";
+constexpr const char DEFAULT_ANTHROPIC_MODEL[] = "claude-sonnet-5";
 constexpr const char DEFAULT_DEEPSEEK_MODEL[]  = "deepseek-chat";
 constexpr const char DEFAULT_MISTRAL_MODEL[]   = "mistral-large-latest";
 constexpr const char DEFAULT_LOCAL_MODEL[]     = "Qwen_Qwen3-8B-Q5_K_M.gguf";
@@ -63,7 +63,6 @@ constexpr model_meta OPENAI_MODELS[] = {
 constexpr model_meta ANTHROPIC_MODELS[] = {
     {"claude-sonnet-5",              "Claude Sonnet 5 (vision)",   true},
     {"claude-opus-4-5-20251101",     "Claude Opus 4.5 (vision)",   true},
-    {"claude-sonnet-4-5-20250929",   "Claude Sonnet 4.5 (vision)", true},
     {"claude-haiku-4-5-20250929",    "Claude Haiku 4.5 (vision)",  true},
     {"claude-3-5-sonnet-20241022",   "Claude 3.5 Sonnet (vision)", true},
     {"claude-3-5-haiku-20241022",    "Claude 3.5 Haiku",           false},

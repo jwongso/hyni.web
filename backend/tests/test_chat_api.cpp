@@ -371,7 +371,7 @@ TEST_F(HyniWebApiTest, SonnetLanguageFollowsLatestPromptWithGermanInterviewHisto
         for (const auto& sample : cases) {
             SCOPED_TRACE(std::string(stream ? "streaming: " : "blocking: ") + sample.message);
             const json body = {
-                {"provider", "anthropic"}, {"model", "claude-sonnet-4-5-20250929"},
+                {"provider", "anthropic"}, {"model", hyni::default_model(hyni::API_PROVIDER::Anthropic)},
                 {"mode", "general"}, {"message", sample.message},
                 {"temperature", 0.7}, {"max_tokens", 192},
                 {"profile", profile}, {"history", history},

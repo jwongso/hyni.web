@@ -397,7 +397,7 @@ all flow through transparently.
 | Env var              | Provider     | Default model                |
 |----------------------|--------------|------------------------------|
 | `OPENAI_API_KEY`     | OpenAI       | `gpt-4o`                     |
-| `ANTHROPIC_API_KEY`  | Anthropic    | `claude-sonnet-4-5-20250929` |
+| `ANTHROPIC_API_KEY`  | Anthropic    | `claude-sonnet-5` |
 | `DEEPSEEK_API_KEY`   | DeepSeek     | `deepseek-chat`              |
 | `MISTRAL_API_KEY`    | Mistral      | `mistral-large-latest`       |
 | `LOCAL_LLM_URL`      | Local        | `http://localhost:8080/v1/chat/completions` |

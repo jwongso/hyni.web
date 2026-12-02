@@ -27,7 +27,8 @@ import {
 //     unknown enum value. Prevents the SPA from ever sending a malformed
 //     /api/chat[/stream] body that the backend silently turns into an
 //     empty stream.
-const SETTINGS_SCHEMA_VERSION = 3;
+// v4: clear retired Sonnet 4.5 selections so the current provider default is used.
+const SETTINGS_SCHEMA_VERSION = 4;
 
 const PROFILE_KEY  = 'hyni:profile';
 const SETTINGS_KEY = 'hyni:settings';
@@ -94,9 +95,13 @@ function sanitiseApiKeys(v: unknown): AppSettings['api_keys'] {
 
 function sanitiseSettings(raw: Partial<AppSettings> | null | undefined): AppSettings {
   const r = (raw ?? {}) as Record<string, unknown>;
+  const provider = asEnum<ProviderId>(r.provider, PROVIDER_IDS, DEFAULT_SETTINGS.provider);
+  const model = asString(r.model, DEFAULT_SETTINGS.model);
+  const retiredModel = provider === 'anthropic' &&
+    ['claude-sonnet-4-5-20250929', 'claude-sonnet-4-5'].includes(model);
   return {
-    provider:       asEnum<ProviderId>(r.provider, PROVIDER_IDS, DEFAULT_SETTINGS.provider),
-    model:          asString(r.model, DEFAULT_SETTINGS.model),
+    provider,
+    model:          retiredModel ? '' : model,
     stt_engine:     asEnum<SttEngineId>(r.stt_engine, STT_ENGINES, DEFAULT_SETTINGS.stt_engine),
     stt_language:   asEnum<SttLanguage>(r.stt_language, STT_LANGUAGES, DEFAULT_SETTINGS.stt_language),
     tts_engine:     asEnum<TtsEngineId>(r.tts_engine, TTS_ENGINES, DEFAULT_SETTINGS.tts_engine),
