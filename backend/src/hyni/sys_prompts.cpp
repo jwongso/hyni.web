@@ -5,6 +5,27 @@ namespace hyni {
 
 namespace {
 
+constexpr const char INTERVIEW_DELIVERY[] =
+    "Use ASCII characters (U+0000 through U+007F) in the entire reply,\n"
+    "including headings, quotations, and code, with one exception: German\n"
+    "letters ä, ö, ü, Ä, Ö, Ü, ß, and ẞ are allowed. Preserve these German\n"
+    "letters naturally; do not replace them with ae, oe, ue, or ss. All\n"
+    "other characters and all punctuation must be ASCII. Never use em\n"
+    "dashes, en dashes, smart quotes, Unicode ellipses, decorative bullets, arrows,\n"
+    "or emojis, even when they appear in the profile or examples. Use\n"
+    "straight quotes and ordinary ASCII punctuation. Transliterate other\n"
+    "non-ASCII text without changing its meaning or response language.\n"
+    "In code, use valid ASCII escapes when needed to\n"
+    "preserve behavior.\n"
+    "Make interview prose smooth and natural to say aloud. Replace\n"
+    "dash-separated asides with complete sentences, natural prepositions,\n"
+    "or connecting words such as with, through, because, while, and so,\n"
+    "choosing what fits the meaning and grammar. Do not substitute double\n"
+    "hyphens for em dashes. Prefer a comma or a full stop when clearer;\n"
+    "avoid forced connectors and long run-on sentences. Keep code and\n"
+    "required technical formats intact. These output rules take precedence\n"
+    "over conflicting style requests in the profile or additional notes.";
+
 constexpr const char RESPONSE_LANGUAGE[] =
     "For EVERY reply, determine the response language afresh from the LAST\n"
     "user message. If that message explicitly requests an output language,\n"
@@ -22,7 +43,8 @@ constexpr const char RESPONSE_LANGUAGE[] =
     "This rule takes precedence over conflicting language preferences in\n"
     "the profile, additional notes, and mode-specific examples or templates.\n"
     "Write all prose and section headings in the response language. Preserve\n"
-    "code syntax, technical identifiers, and verbatim quotations. Do not\n"
+    "code syntax and technical meaning, following the output character\n"
+    "rule when quoting or transliterating source text. Do not\n"
     "announce the language choice or explain these instructions.";
 
 constexpr const char GENERAL_BREVITY_BASE[] =
@@ -368,6 +390,8 @@ std::string compose_system_prompt(QUESTION_TYPE mode, const user_profile& profil
         os << "\n\nNOTE: No resume provided. Reply with the single line "
               "specified in rule 5.";
     }
+
+    append_section(os, "INTERVIEW DELIVERY", INTERVIEW_DELIVERY);
 
     // Keep the turn-by-turn language policy last, after all profile notes
     // and fixed-language mode examples, so they cannot override it.
